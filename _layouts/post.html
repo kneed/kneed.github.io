@@ -147,6 +147,18 @@ layout: default
     securityLevel: "loose",
     fontFamily: "-apple-system, BlinkMacSystemFont, PingFang SC, Helvetica Neue, Arial, sans-serif"
   });
+  // ```mermaid 代码块（Obsidian 也能渲染的写法）转成 mermaid 能识别的 <pre class="mermaid">
+  document.querySelectorAll(".language-mermaid").forEach(function (block) {
+    if (block.tagName === "CODE" && block.parentElement.tagName === "PRE") block = block.parentElement;
+    var src = block.querySelector(".rouge-code") || block.querySelector("code") || block;
+    var wrap = document.createElement("div");
+    wrap.className = "diagram";
+    var pre = document.createElement("pre");
+    pre.className = "mermaid";
+    pre.textContent = src.textContent;
+    wrap.appendChild(pre);
+    block.replaceWith(wrap);
+  });
   await mermaid.run({ querySelector: ".mermaid" });
 </script>
 {% endif %}
