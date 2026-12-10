@@ -1,4 +1,10 @@
 [
   "obsidian-git",
-  "obsidian-image-auto-upload-plugin"
+  "obsidian-image-auto-upload-plugin",
+  "copy-line-ref",
+  "table-editor-obsidian",
+  "obsidian-image-toolkit",
+  "mousewheel-image-zoom",
+  "mermaid-popup",
+  "mermaid-tools"
 ]
