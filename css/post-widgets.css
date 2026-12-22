@@ -686,3 +686,287 @@
     width: 1380px;
   }
 }
+
+/* —— 浅底色 + 白色内容区（仅平板和桌面；手机保持白底，不浪费宽度） —— */
+@media screen and (min-width: 769px) {
+  :root {
+    --page-bg: #f1efea;
+    --sheet-bg: #fbfaf7;
+    --sheet-line: #e3dfd6;
+    --sheet-pad: 40px;
+  }
+  body {
+    background-color: var(--page-bg);
+  }
+  article .post-container,
+  .postlist-container,
+  div:not(.search-main *):has(> .mini-post-list) {
+    margin-top: 12px;
+    margin-bottom: 32px;
+    padding: 32px var(--sheet-pad) 36px;
+    background: var(--sheet-bg);
+    border: 1px solid var(--sheet-line);
+    border-radius: 12px;
+  }
+  /* 头图里的标题与正文左侧对齐（列自带 15px 内边距，另加 1px 边框） */
+  .intro-header .post-heading {
+    margin-left: calc(var(--sheet-pad) - 14px);
+  }
+  .postlist-container .post-preview:first-child {
+    margin-top: 0;
+  }
+  .sidebar-container hr {
+    border-top-color: #dbd7cd;
+  }
+  .side-catalog .catalog-body .active {
+    background-color: #e4e1d8;
+  }
+  .side-catalog .catalog-body .active a {
+    color: #006a81 !important;
+  }
+}
+@media screen and (min-width: 992px) {
+  .postlist-container + .sidebar-container {
+    padding-left: 28px;
+  }
+}
+@media screen and (min-width: 1200px) {
+  .side-catalog {
+    margin-left: 22px;
+    width: 172px;
+  }
+  .side-catalog .catalog-body li a,
+  .side-catalog .catalog-body .h4_nav a {
+    max-width: 100%;
+  }
+}
+@media screen and (min-width: 1440px) {
+  :root {
+    --sheet-pad: 44px;
+  }
+  .side-catalog {
+    width: 186px;
+  }
+}
+@media screen and (min-width: 1900px) {
+  :root {
+    --sheet-pad: 48px;
+  }
+  .side-catalog {
+    width: 200px;
+  }
+}
+
+/* 头图副标题：细体偏弱，用常规字重 */
+.intro-header .site-heading .subheading {
+  font-weight: 400;
+}
+
+/* —— 有右侧栏的页面（首页、About）：页脚与左边的白色内容区居中对齐，而不是整页居中 —— */
+@media screen and (min-width: 992px) {
+  body:has(.postlist-container + .sidebar-container) footer .row > div {
+    width: 66.66666667%;
+    margin-left: 8.33333333%;
+  }
+}
+@media screen and (min-width: 1440px) {
+  body:has(.postlist-container + .sidebar-container) footer .container {
+    width: 1260px;
+  }
+}
+@media screen and (min-width: 1900px) {
+  body:has(.postlist-container + .sidebar-container) footer .container {
+    width: 1380px;
+  }
+}
+
+/* —— 首页头图比其他页面更高 —— */
+@media screen and (min-width: 769px) {
+  body:not(.page-fullscreen):has(.postlist-container .post-preview) .intro-header:not(.style-text) .site-heading {
+    padding: 130px 0 104px;
+  }
+}
+@media screen and (min-width: 1900px) {
+  body:not(.page-fullscreen):has(.postlist-container .post-preview) .intro-header:not(.style-text) .site-heading {
+    padding: 150px 0 124px;
+  }
+  body:not(.page-fullscreen):has(.postlist-container .post-preview) .intro-header:not(.style-text) .site-heading h1 {
+    font-size: 68px;
+  }
+  body:not(.page-fullscreen):has(.postlist-container .post-preview) .intro-header:not(.style-text) .site-heading .subheading {
+    font-size: 21px;
+  }
+}
+/* 下滑后出现的导航栏与内容区同色，不用纯白 */
+@media only screen and (min-width: 1170px) {
+  .navbar-custom.is-fixed {
+    background-color: rgba(251, 250, 247, 0.94);
+    border-bottom-color: #e3dfd6;
+  }
+}
+/* 底色调柔和后的配套：翻页按钮不用纯白，侧栏标签加细边避免融进背景 */
+@media screen and (min-width: 769px) {
+  .pager li > a:not(:hover):not(:focus) {
+    background-color: transparent;
+    border-color: #d9d5cb;
+  }
+  .sidebar-container .tags a.tag-pill:not(:hover):not(:focus) {
+    border-color: color-mix(in srgb, var(--tag-fg) 24%, transparent);
+  }
+}
+
+/* —— 超宽屏（窗口 2400 / 3000 以上）：内容区继续加宽，字号同步放大，每行仍约 50 字 —— */
+@media screen and (min-width: 1900px) {
+  .post-container .diagram svg {
+    zoom: 1.12;
+  }
+}
+@media screen and (min-width: 2400px) {
+  :root {
+    --sheet-pad: 56px;
+  }
+  article > .container,
+  .intro-header .container:has(.post-heading),
+  .container:has(> .row > .postlist-container),
+  .container:has(> .row > div > .mini-post-list),
+  body:has(.postlist-container + .sidebar-container) footer .container {
+    width: 1560px;
+  }
+  .postlist-container .post-container {
+    font-size: 18px;
+  }
+  .post-content-preview {
+    font-size: 17px;
+  }
+  .side-catalog {
+    width: 224px;
+  }
+  .post-container .diagram svg {
+    zoom: 1.25;
+  }
+}
+@media screen and (min-width: 3000px) {
+  :root {
+    --sheet-pad: 64px;
+  }
+  article > .container,
+  .intro-header .container:has(.post-heading),
+  .container:has(> .row > .postlist-container),
+  .container:has(> .row > div > .mini-post-list),
+  body:has(.postlist-container + .sidebar-container) footer .container {
+    width: 1800px;
+  }
+  .postlist-container .post-container {
+    font-size: 20px;
+  }
+  .post-content-preview {
+    font-size: 19px;
+  }
+  .postlist-container .post-preview .post-title {
+    font-size: 30px;
+  }
+  .post-preview > .post-meta {
+    font-size: 16px;
+  }
+  .post-preview > .post-meta .tag-pill {
+    font-size: 14px;
+    line-height: 23px;
+  }
+  .side-catalog {
+    width: 262px;
+  }
+  .side-catalog .catalog-body li a {
+    font-size: 14px;
+  }
+  .post-container .diagram svg {
+    zoom: 1.45;
+  }
+}
+
+/* —— 随笔：字号收一档、行距和条目间距放开，长列表和引用不再挤成一片 —— */
+.post-container.post-kind-essay > ul > li,
+.post-container.post-kind-essay > ol > li {
+  margin-bottom: 0.6em;
+}
+/* 条目里有成段文字时，条目之间隔得更开 */
+.post-container.post-kind-essay > ul > li:has(> p),
+.post-container.post-kind-essay > ol > li:has(> p) {
+  margin-bottom: 1.4em;
+}
+.post-container.post-kind-essay li > p {
+  margin: 0 0 0.75em;
+  text-indent: 0;
+}
+.post-container.post-kind-essay li > p:last-child {
+  margin-bottom: 0;
+}
+/* 引用：中文斜体难读，改正体 */
+.post-container.post-kind-essay blockquote:not(.pull) {
+  font-style: normal;
+  font-size: 0.94em;
+}
+.post-container.post-kind-essay blockquote:not(.pull) li {
+  margin-bottom: 0.7em;
+}
+.post-container.post-kind-essay blockquote:not(.pull) > :last-child,
+.post-container.post-kind-essay blockquote:not(.pull) li:last-child {
+  margin-bottom: 0;
+}
+/* 文章没有小标题时，不显示空目录 */
+.side-catalog:has(.catalog-body:empty) {
+  display: none;
+}
+@media screen and (min-width: 769px) {
+  .post-container.post-kind-essay {
+    line-height: 1.9;
+  }
+  .post-container.post-kind-essay > p {
+    margin-bottom: 0.8em;
+  }
+}
+/* —— 正文字号（最终值，随笔和技术文章统一）：电脑 16，1900 以上 17，3000 以上 18；手机不变 —— */
+@media screen and (min-width: 769px) {
+  .post-container.post-kind-essay,
+  .post-container.post-kind-tech {
+    font-size: 16px;
+  }
+}
+@media screen and (min-width: 1900px) {
+  .post-container.post-kind-essay,
+  .post-container.post-kind-tech {
+    font-size: 17px;
+  }
+  .post-container .diagram svg {
+    zoom: 1.06;
+  }
+}
+@media screen and (min-width: 2400px) {
+  body:has(article .post-container) {
+    --sheet-pad: 80px;
+  }
+  .post-content-preview {
+    font-size: 16px;
+  }
+  .postlist-container .post-container {
+    font-size: 17px;
+  }
+  .post-container .diagram svg {
+    zoom: 1.15;
+  }
+}
+@media screen and (min-width: 3000px) {
+  .post-container.post-kind-essay,
+  .post-container.post-kind-tech,
+  .postlist-container .post-container {
+    font-size: 18px;
+  }
+  .post-content-preview {
+    font-size: 18px;
+  }
+  body:has(article .post-container) {
+    --sheet-pad: 128px;
+  }
+  .post-container .diagram svg {
+    zoom: 1.3;
+  }
+}

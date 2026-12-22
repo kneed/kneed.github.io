@@ -1,18 +1,18 @@
 /* ===========================================================
  * img-zoom.js
  * ===========================================================
- * click an image in post to view it fullscreen.
+ * click an image in post, or the sidebar photo, to view it fullscreen.
  * ========================================================== */
 
 (function () {
-  var imgs = document.querySelectorAll('.post-container img');
+  var imgs = document.querySelectorAll('.post-container img, .short-about img');
   var overlay = null;
 
   function close() {
     if (!overlay) return;
     var el = overlay;
     overlay = null;
-    el.classList.remove('show');
+    el.classList.remove('is-open');
     setTimeout(function () { el.parentNode && el.parentNode.removeChild(el); }, 200);
   }
 
@@ -27,7 +27,7 @@
     document.body.appendChild(overlay);
     // force reflow so the opacity transition runs
     overlay.offsetWidth;
-    overlay.classList.add('show');
+    overlay.classList.add('is-open');
   }
 
   Array.prototype.forEach.call(imgs, function (img) {

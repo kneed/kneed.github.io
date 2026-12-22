@@ -1743,7 +1743,7 @@ img::-moz-selection {
   opacity: 0;
   transition: opacity 0.2s;
 }
-.img-zoom-overlay.show {
+.img-zoom-overlay.is-open {
   opacity: 1;
 }
 .img-zoom-overlay img {
