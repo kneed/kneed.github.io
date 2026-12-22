@@ -1,0 +1,19 @@
+{%- comment -%}
+    日期 + 预计阅读时间，例如「2026-12-10 · 约 8 分钟」
+    @param post    - 文章对象
+    @param content - 渲染后的正文 HTML
+    按每分钟约 450 字估算，代码块不计入。
+{%- endcomment -%}
+{%- assign _chunks = include.content | split: '<div class="highlight">' -%}
+{%- assign _chars = 0 -%}
+{%- for _chunk in _chunks -%}
+  {%- if forloop.first -%}
+    {%- assign _text = _chunk -%}
+  {%- else -%}
+    {%- assign _text = _chunk | split: '</code></pre></div>' | slice: 1, 99 | join: ' ' -%}
+  {%- endif -%}
+  {%- assign _n = _text | strip_html | strip_newlines | remove: ' ' | size -%}
+  {%- assign _chars = _chars | plus: _n -%}
+{%- endfor -%}
+{%- assign _minutes = _chars | plus: 225 | divided_by: 450 | at_least: 1 -%}
+<time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%Y-%m-%d" }}</time> · 约 {{ _minutes }} 分钟

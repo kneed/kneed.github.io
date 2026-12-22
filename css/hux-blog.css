@@ -1216,10 +1216,8 @@ samp {
   margin-top: -5px;
 }
 .intro-header .post-heading .meta {
-  font-family: 'Lora', 'Times New Roman', serif;
-  font-style: italic;
-  font-weight: 300;
-  font-size: 16px;
+  font-weight: 400;
+  font-size: 14px;
 }
 .intro-header .post-heading .meta a {
   color: white;
@@ -1232,7 +1230,7 @@ samp {
     font-size: 30px;
   }
   .intro-header .post-heading .meta {
-    font-size: 20px;
+    font-size: 16px;
   }
 }
 .intro-header .header-img-credit {
@@ -1276,11 +1274,9 @@ samp {
   margin-bottom: 10px;
 }
 .post-preview > .post-meta {
-  font-family: 'Lora', 'Times New Roman', serif;
-  color: #a3a3a3;
-  font-size: 16px;
-  font-style: italic;
-  margin-top: 0;
+  color: #767676;
+  font-size: 13px;
+  margin-top: 10px;
 }
 .post-preview > .post-meta > a {
   text-decoration: none;
@@ -1301,21 +1297,16 @@ samp {
     font-size: 16px;
   }
   .post-preview .post-meta {
-    font-size: 18px;
+    font-size: 14px;
   }
 }
 .post-content-preview {
-  font-size: 13px;
-  font-style: italic;
-  color: #a3a3a3;
+  font-size: 15px;
+  line-height: 1.75;
+  color: #666;
 }
 .post-content-preview:hover {
   color: #0085a1;
-}
-@media only screen and (min-width: 768px) {
-  .post-content-preview {
-    font-size: 14px;
-  }
 }
 .section-heading {
   font-size: 36px;

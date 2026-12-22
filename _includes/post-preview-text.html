@@ -1,0 +1,17 @@
+{%- comment -%}
+    列表摘要：取第一段真正的正文（跳过小标题和过短的段落），没有就退回全文开头。
+    @param content - 渲染后的正文 HTML
+{%- endcomment -%}
+{%- assign _preview = '' -%}
+{%- assign _paras = include.content | replace: '<p class="lead">', '<p>' | split: '<p>' -%}
+{%- for _p in _paras offset: 1 -%}
+  {%- assign _t = _p | split: '</p>' | first | strip_html | strip_newlines | strip -%}
+  {%- if _t.size >= 20 -%}
+    {%- assign _preview = _t -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if _preview == '' -%}
+  {%- assign _preview = include.content | strip_html | normalize_whitespace | strip -%}
+{%- endif -%}
+{{ _preview | truncate: 100, '…' }}
