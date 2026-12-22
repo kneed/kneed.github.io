@@ -1,0 +1,33 @@
+/* 整页加宽：正文、列表、代码块、图片、表格统一跟随窗口宽度。
+   觉得太宽/太窄，只改 --max-width 这个百分比即可 */
+body {
+  --max-width: 84%;
+  --file-line-width: var(--max-width); /* Obsidian 默认主题用这个变量 */
+  --line-width: 400rem;
+  --line-width-wide: 400rem;
+
+  /* 表格与正文同宽、左对齐；小表格按内容宽度显示 */
+  --container-table-max-width: var(--max-width);
+  --container-table-width: var(--max-width);
+  --container-table-margin: auto;
+  --table-drag-padding: 0;
+  --table-max-width: none;
+  --table-width: auto;
+  --table-min-width: 0;
+  --table-margin: 0;
+}
+
+/* 默认主题的源码模式里外层已限宽，内层不再重复按百分比收窄 */
+.markdown-source-view.mod-cm6 .cm-contentContainer {
+  --file-line-width: 100%;
+}
+
+/* 阅读视图：拖动表头单元格右下角可调列宽（只影响显示，不写入文件） */
+.markdown-preview-view .el-table {
+  overflow-x: auto;
+}
+.markdown-preview-view .el-table th {
+  resize: horizontal;
+  overflow: hidden;
+  min-width: 4em;
+}
