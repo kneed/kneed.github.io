@@ -15,7 +15,7 @@ tags:
 
 以下图为例
 
-![image-20231215172608453](https://raw.githubusercontent.com/kneed/typora_img_respository/main/typora/202312151726614.png)
+![image-20231215172608453](/img/in-post/kafka-unsubscribe/202312151726614.webp)
 
 **group**: 消费组可以订阅1个或者多个topic
 

@@ -14,7 +14,7 @@ tags:
 
 项目生产环境有一个服务的数据库的监控数据有异常, 主要是CPU和WriteIOPS会有规律性的尖刺.
 
-## ![image-20230418144810865](https://raw.githubusercontent.com/kneed/typora_img_respository/main/typora/202306021032615.png)
+## ![image-20230418144810865](/img/in-post/pg-troubleshooting/202306021032615.webp)
 
 ## 排查
 

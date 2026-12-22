@@ -27,11 +27,11 @@ tags:
 首先在本地数据库执行
 `EXPLAIN ( ANALYZE, timing ) {sql}`
 
-![image-20230912101547524](https://raw.githubusercontent.com/kneed/typora_img_respository/main/typora/202309121420178.png)
+![image-20230912101547524](/img/in-post/pg-count/202309121420178.webp)
 
 尝试单表的count(),发现仍然会扫描全表
 
-![image-20230912101733949](https://raw.githubusercontent.com/kneed/typora_img_respository/main/typora/202309121420026.png)
+![image-20230912101733949](/img/in-post/pg-count/202309121420026.webp)
 
 为什么一定要触发全表扫描呢? 在我的印象里Mysql似乎是不需要的. 我查找了些资料来说明这个问题.
 
