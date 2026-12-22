@@ -1,87 +1,33 @@
 ---
-title: Archive
-layout: default
-description: stay hungry, stay foolish
-header-img: "img/tag-bg.jpg"
+title: 全部文章
+layout: notebook
+description: "谢科的博客里的全部文章，按年份排列"
+permalink: /archive/
+script: archive.js
 ---
-
-<!-- 
-Credits: this page shamelessly borrowed a lot from:
-https://github.com/kitian616/jekyll-TeXt-theme
--->
-<!-- Page Header -->
-{% include intro-header.html type='page' short=true %}
-
-<!-- Main Content -->
-<div class="container">
-	<div class="row">
-		<div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
-			<!-- Tags (as filter) -->
-			<div id='tag_cloud' class="tags tags-sup js-tags">
-				<a class="tag-button--all" data-encode="">
-					Show All
-					<sup>{{site.posts.size}}</sup>
-				</a>
-
-				{% capture tags %}
-				{% for tag in site.tags %}
-				<a data-sort="{{ site.posts.size | minus: tag[1].size | prepend: '0000' | slice: -4, 4 }}"
-					data-encode="{{ tag[0] | strip | url_encode }}"
-					class="tag-button"
-					title="{{ tag[0] }}" rel="{{ tag[1].size }}">
-					{{ tag[0] }}
-					<sup>{{tag[1].size}}</sup>
-				</a>__SEPERATOR__
-				{% endfor %}
-				{% endcapture %}
-        {{ tags | split:'__SEPERATOR__' | sort }}
-			</div>
-
-            <!-- Article List -->
-			<div class="mini-post-list js-result d-none">
-			{%- assign _sorted_list = site.posts -%}
-			{%- assign _sorted_list = _sorted_list | sort: 'date' -%}
-			{%- assign _sorted_list = _sorted_list | reverse -%}
-
-
-			{%- for _article in _sorted_list -%}
-				{%- assign _tags = '' -%}
-				{%- for _tag in _article.tags -%}
-					{%- assign _tag_encode = _tag | strip | url_encode -%}
-					{%- if forloop.last -%}
-						{%- assign _tags = _tags | append: _tag_encode -%}
-					{%- else -%}
-						{%- assign _tags = _tags | append: _tag_encode | append: ',' -%}
-					{%- endif -%}
-				{%- endfor -%}
-
-			{% comment %} group by year {% endcomment %}
-			{%- assign _currentdate = _article.date | date: '%Y' -%}
-			{%- if _currentdate != _date -%}
-				{%- unless forloop.first -%}</section>{%- endunless -%}
-				<section>
-				<span class="listing-seperator">
-					<span class="tag-text">{{ _currentdate }}</span>
-				</span>
-				{%- assign _date = _currentdate -%}
-			{%- endif -%}
-
-				<div class="post-preview item" data-tags="{{ _tags }}">
-				    <a href="{{ _article.url | prepend: site.baseurl }}">
-				        <h2 class="post-title">
-                            {{ _article.title }}
-				        </h2>
-				        {% if _article.subtitle %}
-				        <h3 class="post-subtitle">
-				            {{ _article.subtitle }}
-				        </h3>
-				        {% endif %}
-				    </a>
-					<hr>
-				</div>
-			{%- if forloop.last -%}</section>{%- endif -%}
-			{% endfor %}
-			</div>
-		</div>
-	</div>
+{%- assign n_tech = 0 -%}{%- assign n_reading = 0 -%}{%- assign n_life = 0 -%}
+{%- capture list -%}
+{%- assign cur = '' -%}
+{%- for p in site.posts -%}
+{%- capture k -%}{% include post-kind.html post=p %}{%- endcapture -%}
+{%- if k == 'tech' -%}{%- assign n_tech = n_tech | plus: 1 -%}{%- elsif k == 'reading' -%}{%- assign n_reading = n_reading | plus: 1 -%}{%- else -%}{%- assign n_life = n_life | plus: 1 -%}{%- endif -%}
+{%- assign y = p.date | date: '%Y' -%}
+{%- if y != cur -%}{%- unless forloop.first %}
+</ul></section>
+{%- endunless %}
+<section class="yr"><h2>{{ y }}</h2><ul class="x">
+{%- assign cur = y -%}{%- endif %}
+<li class="k-{{ k }}{% if p.tags contains '年终总结' or p.tags contains '年中总结' %} sum{% endif %}" data-k="{{ k }}" data-tags="{{ p.tags | join: ',' | escape }}"><a href="{{ site.baseurl }}{{ p.url }}"><i></i><b>{{ p.title }}</b><time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: '%m-%d' }}</time></a></li>
+{%- endfor %}
+</ul></section>
+{%- endcapture -%}
+<div class="w">
+<div class="pt"><h1>全部文章</h1><p>按年份排列，每年的总结加粗显示。</p></div>
+<div class="chips"><a href="#all">全部 {{ site.posts.size }}</a><a href="#tech" class="k-tech"><span class="key">技术 {{ n_tech }}</span></a><a href="#reading" class="k-reading"><span class="key">阅读 {{ n_reading }}</span></a><a href="#life" class="k-life"><span class="key">生活 {{ n_life }}</span></a>
+<input class="find" id="find" type="search" placeholder="搜索标题和正文" aria-label="搜索标题和正文"></div>
+<nav class="tags" aria-label="标签">
+{%- for t in site.tags %}<a href="?tag={{ t[0] | url_encode }}" data-tag="{{ t[0] | escape }}">{{ t[0] }} {{ t[1].size }}</a>{% endfor -%}
+</nav>
+{{ list }}
+<p class="none" hidden>没有找到相关文章。</p>
 </div>

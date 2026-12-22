@@ -1,0 +1,2 @@
+{%- comment -%} 文章归到哪一类：带 tech 标签的是技术，带「阅读」的是阅读，其余都算生活。@param post {%- endcomment -%}
+{%- if include.post.tags contains 'tech' -%}tech{%- elsif include.post.tags contains '阅读' -%}reading{%- else -%}life{%- endif -%}

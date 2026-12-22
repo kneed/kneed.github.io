@@ -1,0 +1,5 @@
+{%- comment -%} 全站导航，新旧两种页面共用。@param li - 为 true 时每项包一层 li（旧导航栏用） {%- endcomment -%}
+{%- assign _nav = '技术|/archive/#tech,阅读|/archive/#reading,生活|/archive/#life,书架|/shelf/,关于|/about/' | split: ',' -%}
+{%- for _n in _nav -%}{%- assign _p = _n | split: '|' -%}
+{%- if include.li -%}<li>{%- endif -%}<a href="{{ site.baseurl }}{{ _p[1] }}"{% if page.url == _p[1] %} aria-current="page"{% endif %}>{{ _p[0] }}</a>{%- if include.li -%}</li>{%- endif %}
+{% endfor -%}

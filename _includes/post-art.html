@@ -1,0 +1,12 @@
+{%- comment -%}
+    新版页面用的大图地址：文章里写了 photo 就用照片；
+    否则用自绘插画的矢量原稿 img/art/<头图文件名>.svg；都没有就退回列表小图。
+    @param post - 文章对象
+{%- endcomment -%}
+{%- assign _name = include.post.header-img | split: '/' | last | split: '.' | first -%}
+{%- assign _svg = '/img/art/' | append: _name | append: '.svg' -%}
+{%- assign _hit = site.static_files | where: 'path', _svg | first -%}
+{%- if include.post.photo -%}{{ site.baseurl }}/{{ include.post.photo }}
+{%- elsif _hit -%}{{ site.baseurl }}{{ _svg }}
+{%- else -%}{% include post-cover.html post=include.post %}
+{%- endif -%}

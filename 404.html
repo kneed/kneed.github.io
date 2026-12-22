@@ -12,5 +12,7 @@ permalink: /404.html
 {% include intro-header.html type="page" short='true' %}
 
 <script>
+	// 旧的首页翻页网址 /page2/ 之类，转到全部文章
+	if (/^\/page\d+\/?$/.test(location.pathname)) location.replace('/archive/');
 	document.body.classList.add('page-fullscreen');
 </script>

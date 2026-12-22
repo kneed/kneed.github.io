@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+{% include head.html %}
+<body>
+<header class="w nav">
+<a class="me" href="{{ site.baseurl }}/">谢科</a>
+{% include nav-links.html %}
+<a href="{{ site.baseurl }}/archive/#search" aria-label="搜索">{% include icon.html name="search" %}</a>
+</header>
+<main>
+{{ content }}
+</main>
+<footer><div class="w">
+<span>谢科的博客，写于 {{ site.posts.last.date | date: '%Y' }} 年至今</span>
+<a href="https://github.com/{{ site.github_username }}">GitHub</a>
+<a href="https://www.zhihu.com/people/{{ site.zhihu_username }}">知乎</a>
+<a href="{{ site.baseurl }}/feed.xml">RSS</a>
+{% if site.friends %}<b>友链</b>{% for f in site.friends %}<a href="{{ f.href }}">{{ f.title }}</a>{% endfor %}{% endif %}
+</div></footer>
+{% if page.script %}<script src="{{ site.baseurl }}/js/{{ page.script }}"></script>{% endif %}
+{% if site.service-worker %}<script src="{{ site.baseurl }}/js/sw-registration.js"></script>{% endif %}
+</body>
+</html>
