@@ -1071,16 +1071,27 @@
   }
 }
 
-/* 自绘头图（img/cover/）：主体在右侧。窄一些的窗口里把它再往右推，不和长标题重叠；平板宽度放不下就只留底色 */
-@media (min-width: 769px) and (max-width: 991px) {
+/* 自绘头图（img/cover/）：主体在右侧。窄一些的窗口里把它再往右推，不和长标题重叠；再窄就放不下了，只留底色 */
+@media (min-width: 769px) and (max-width: 1199px) {
   header.intro-header.has-art {
-    background-size: 160% auto;
+    background-size: 200% auto;
     background-position: left center;
   }
 }
-@media (min-width: 992px) and (max-width: 1399px) {
+@media (min-width: 1200px) and (max-width: 1799px) {
   header.intro-header.has-art {
     background-size: 114% auto;
     background-position: left center;
+  }
+}
+/* 长标题在这两段宽度里会碰到图案：窄的一段字号略收，宽的一段提前折行 */
+@media (min-width: 1200px) and (max-width: 1399px) {
+  body:not(.page-fullscreen) .intro-header.has-art:not(.style-text) .post-heading h1 {
+    font-size: 36px;
+  }
+}
+@media (min-width: 1900px) and (max-width: 2099px) {
+  body:not(.page-fullscreen) .intro-header.has-art:not(.style-text) .post-heading h1 {
+    max-width: 760px;
   }
 }

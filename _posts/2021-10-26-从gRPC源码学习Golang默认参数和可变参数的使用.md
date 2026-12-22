@@ -5,7 +5,7 @@ subtitle:   ""
 description: "Go 不支持默认参数，但可以借助可变参数来实现。看看 gRPC 源码是怎么做的。"
 date:       2021-10-26 22:38:00
 author:     "Keal"
-header-img: "img/post-bg-go-3.png"
+header-img: "img/cover/go-options.jpg"
 catalog: true
 tags:
     - tech

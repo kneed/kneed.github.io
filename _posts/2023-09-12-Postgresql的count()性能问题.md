@@ -4,7 +4,7 @@ title:      "Postgresql的count()性能问题"
 subtitle:   ""
 date:       2023-09-12 10:05:00
 author:     "Keal"
-header-img: "img/tag4.jpg"
+header-img: "img/cover/pg-count.jpg"
 catalog: true
 tags:
     - tech

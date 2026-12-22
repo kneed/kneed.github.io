@@ -4,7 +4,7 @@ title:      "Sqlalchemy add, flush and commit"
 description: "SQLAlchemy 里的 add、flush、commit 分别做了什么，有什么区别。"
 date:       2020-10-09 12:15
 author:     "Keal"
-header-img: "img/post-bg-universe.jpg"
+header-img: "img/cover/sqlalchemy.jpg"
 catalog: true
 tags:
     - tech

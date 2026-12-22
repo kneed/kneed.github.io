@@ -3,7 +3,7 @@ layout:     post
 title:      "select, poll, epoll以及Linux下的IO模式"
 date:       2021-01-29 18:48
 author:     "Keal"
-header-img: "img/post-bg-universe.jpg"
+header-img: "img/cover/epoll.jpg"
 catalog: true
 tags:
     - tech

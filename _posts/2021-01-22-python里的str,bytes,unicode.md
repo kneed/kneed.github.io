@@ -3,7 +3,7 @@ layout:     post
 title:      "str,bytes,unicode in Python"
 date:       2021-01-22 13:22
 author:     "Keal"
-header-img: "img/post-bg-rwd.jpg"
+header-img: "img/cover/unicode.jpg"
 catalog: true
 tags:
     - tech

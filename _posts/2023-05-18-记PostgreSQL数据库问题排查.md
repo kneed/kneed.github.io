@@ -4,7 +4,7 @@ title:      "Postgres数据库的Checkpoint机制"
 subtitle:   ""
 date:       2023-05-18 14:31:00
 author:     "Keal"
-header-img: "img/post-bg-alitrip.jpg"
+header-img: "img/cover/checkpoint.jpg"
 catalog: true
 tags:
     - tech

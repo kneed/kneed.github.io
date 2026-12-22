@@ -3,7 +3,7 @@ layout:     post
 title:      "进程,线程在Linux和Python"
 date:       2020-09-24 14:06
 author:     "Keal"
-header-img: "img/post-bg-universe.jpg"
+header-img: "img/cover/processes.jpg"
 catalog: true
 tags:
     - tech
