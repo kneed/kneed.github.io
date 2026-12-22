@@ -388,8 +388,7 @@
 }
 
 .post-container.post-kind-essay > p {
-  text-indent: 2em;
-  margin: 0.2em 0 0.75em;
+  margin: 0 0 1.15em;
 }
 
 .post-container.post-kind-essay > p:has(> img),
@@ -411,8 +410,8 @@
 
 .post-container.post-kind-essay h2 {
   font-weight: 600;
-  font-size: 1.28em;
-  letter-spacing: 0.12em;
+  font-size: 1.42em;
+  letter-spacing: 0.02em;
   margin: 2.5em 0 0.35em;
 }
 
@@ -426,9 +425,10 @@
 .post-container.post-kind-essay h2::after {
   content: "";
   display: block;
-  width: 1.75em;
-  height: 1px;
-  background: #c5c5c5;
+  width: 1.5em;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--essay-accent);
   margin: 0.55em 0 0.95em;
 }
 
@@ -494,9 +494,6 @@
 @media screen and (min-width: 769px) {
   .post-container.post-kind-essay {
     line-height: 1.75;
-  }
-  .post-container.post-kind-essay > p {
-    margin: 0 0 0.55em;
   }
   .post-container.post-kind-essay h2 {
     margin-top: 2em;
@@ -920,9 +917,6 @@
   .post-container.post-kind-essay {
     line-height: 1.9;
   }
-  .post-container.post-kind-essay > p {
-    margin-bottom: 0.8em;
-  }
 }
 /* —— 正文字号（最终值，随笔和技术文章统一）：电脑 16，1900 以上 17，3000 以上 18；手机不变 —— */
 @media screen and (min-width: 769px) {
@@ -968,5 +962,125 @@
   }
   .post-container .diagram svg {
     zoom: 1.3;
+  }
+}
+
+/* —— 随笔的轻重变化：不缩进、开头引子、突出引文；玫红取自首页晚霞头图 —— */
+.post-container.post-kind-essay {
+  --essay-accent: #b84a62;
+}
+.post-container.post-kind-essay > p:first-child:not(:has(img)) {
+  font-size: 1.12em;
+  line-height: 1.85;
+  color: #5c5c5c;
+  margin: 1em 0 1.5em;
+}
+.post-container.post-kind-essay blockquote.pull {
+  margin: 1.9em 0;
+  padding: 0.1em 0 0.1em 1.1em;
+  border-left: 3px solid var(--essay-accent);
+  color: #2c2c2c;
+  font-size: 1.2em;
+  font-weight: 500;
+  line-height: 1.7;
+}
+.post-container.post-kind-essay blockquote.pull p {
+  margin: 0;
+}
+
+/* —— 首页列表：右侧小封面，最新一篇更大 —— */
+.post-preview.has-cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px;
+  column-gap: 16px;
+  align-items: center;
+}
+.post-preview.has-cover > a:first-child,
+.post-preview.has-cover > .post-meta {
+  grid-column: 1;
+}
+.post-preview.has-cover > a:first-child {
+  align-self: end;
+}
+.post-preview.has-cover > .post-meta {
+  align-self: start;
+}
+.post-preview.has-cover > .post-cover {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.post-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+  filter: saturate(0.82);
+  transition: transform 0.3s, filter 0.3s;
+}
+.post-preview.has-cover:hover .post-cover img {
+  filter: none;
+  transform: scale(1.03);
+}
+/* 手机：文字占满整行，只有最新一篇显示封面 */
+@media screen and (max-width: 768px) {
+  .post-preview.has-cover {
+    display: flow-root;
+  }
+  .post-preview.has-cover > .post-cover {
+    display: none;
+  }
+  .post-preview.is-latest > .post-cover {
+    display: block;
+    margin-top: 14px;
+  }
+}
+@media screen and (min-width: 769px) {
+  .post-preview.has-cover {
+    grid-template-columns: minmax(0, 1fr) 176px;
+    column-gap: 32px;
+  }
+  .post-preview.is-latest {
+    grid-template-columns: minmax(0, 1fr) 272px;
+  }
+  .postlist-container .post-preview.is-latest .post-title {
+    font-size: 32px;
+  }
+}
+@media screen and (min-width: 1900px) {
+  .post-preview.has-cover {
+    grid-template-columns: minmax(0, 1fr) 200px;
+    column-gap: 40px;
+  }
+  .post-preview.is-latest {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+}
+@media screen and (min-width: 3000px) {
+  .post-preview.has-cover {
+    grid-template-columns: minmax(0, 1fr) 232px;
+    column-gap: 48px;
+  }
+  .post-preview.is-latest {
+    grid-template-columns: minmax(0, 1fr) 380px;
+  }
+  .postlist-container .post-preview.is-latest .post-title {
+    font-size: 38px;
+  }
+}
+
+/* 自绘头图（img/cover/）：主体在右侧。窄一些的窗口里把它再往右推，不和长标题重叠；平板宽度放不下就只留底色 */
+@media (min-width: 769px) and (max-width: 991px) {
+  header.intro-header.has-art {
+    background-size: 160% auto;
+    background-position: left center;
+  }
+}
+@media (min-width: 992px) and (max-width: 1399px) {
+  header.intro-header.has-art {
+    background-size: 114% auto;
+    background-position: left center;
   }
 }

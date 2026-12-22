@@ -3,7 +3,7 @@ layout: post
 title: AI 编码时代，Code Review 怎么做
 date: 2026-11-12 20:30
 author: Keal
-header-img: img/tag11.jpg
+header-img: "img/cover/code-review.jpg"
 catalog: true
 mermaid: true
 tags:

@@ -19,4 +19,15 @@
 {%- if _preview == '' -%}
   {%- assign _preview = include.content | strip_html | normalize_whitespace | strip -%}
 {%- endif -%}
+{%- comment -%} 太长时停在 100 字以内最后一个完整句子；第一句就超长才截断加省略号 {%- endcomment -%}
+{%- if _preview.size > 100 -%}
+  {%- assign _sents = _preview | replace: '。', '。¦' | replace: '？', '？¦' | replace: '！', '！¦' | replace: '. ', '. ¦' | replace: '? ', '? ¦' | replace: '¦」', '」¦' | replace: '¦”', '”¦' | replace: '¦）', '）¦' | split: '¦' -%}
+  {%- assign _short = '' -%}
+  {%- for _s in _sents -%}
+    {%- assign _next = _short | append: _s -%}
+    {%- if _next.size > 100 -%}{%- break -%}{%- endif -%}
+    {%- assign _short = _next -%}
+  {%- endfor -%}
+  {%- if _short.size >= 20 -%}{%- assign _preview = _short | strip -%}{%- endif -%}
+{%- endif -%}
 {{ _preview | truncate: 100, '…' }}

@@ -4,7 +4,7 @@ description: "我的天空, 是雨是风"
 ---
 
 {% for post in paginator.posts %}
-<div class="post-preview">
+<div class="post-preview has-cover{% if forloop.first and paginator.page == 1 %} is-latest{% endif %}">
     <a href="{{ post.url | prepend: site.baseurl }}">
         <h2 class="post-title">
             {{ post.title }}
@@ -23,6 +23,9 @@ description: "我的天空, 是雨是风"
         </span>
         {%- endif %}
     </p>
+    <a class="post-cover" href="{{ post.url | prepend: site.baseurl }}" tabindex="-1" aria-hidden="true">
+        <img src="{% include post-cover.html post=post %}" alt="" width="640" height="400"{% if forloop.index > 3 %} loading="lazy"{% endif %}>
+    </a>
 </div>
 <hr>
 {% endfor %}

@@ -1,0 +1,16 @@
+{%- comment -%}
+    列表封面图地址：优先用文章里手写的 cover；
+    没写就用头图对应的小图 img/thumb/<头图文件名>.webp，小图不存在时直接用头图。
+    @param post - 文章对象
+{%- endcomment -%}
+{%- assign _cover = include.post.cover -%}
+{%- unless _cover -%}
+  {%- assign _cover = include.post.header-img | default: site.header-img -%}
+  {%- assign _name = _cover | split: '/' | last | split: '.' | first -%}
+  {%- assign _thumb = '/img/thumb/' | append: _name | append: '.webp' -%}
+  {%- assign _hit = site.static_files | where: 'path', _thumb | first -%}
+  {%- if _hit -%}{%- assign _cover = _thumb -%}{%- endif -%}
+{%- endunless -%}
+{%- assign _first = _cover | slice: 0 -%}
+{%- unless _first == '/' or _cover contains '://' -%}{%- assign _cover = '/' | append: _cover -%}{%- endunless -%}
+{%- if _cover contains '://' -%}{{ _cover }}{%- else -%}{{ _cover | prepend: site.baseurl }}{%- endif -%}
