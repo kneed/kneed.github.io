@@ -591,3 +591,98 @@
 .catalog-container .catalog-body a:hover {
   color: #0085a1 !important;
 }
+
+/* —— 首页列表：收紧条目间距，日期后带标签 —— */
+.postlist-container .post-preview > a > .post-title {
+  margin-top: 0;
+}
+.postlist-container .post-preview > .post-meta {
+  margin: 8px 0 0;
+}
+.postlist-container .post-preview + hr {
+  margin: 24px 0;
+}
+.postlist-container .post-preview:first-child {
+  margin-top: 34px;
+}
+.post-meta-tags {
+  margin-left: 6px;
+}
+.post-meta-tags a + a {
+  margin-left: 5px;
+}
+
+/* 标签配色：按内容类型分组，对应关系见 _includes/tag-color.html */
+.tag-pill {
+  --tag-fg: #5a6068;
+  --tag-bg: #f0f1f3;
+}
+.tag-tech {
+  --tag-fg: #00647a;
+  --tag-bg: #e3f1f5;
+}
+.tag-life {
+  --tag-fg: #28694a;
+  --tag-bg: #e5f3ea;
+}
+.tag-read {
+  --tag-fg: #85500a;
+  --tag-bg: #fbefd9;
+}
+.tag-talk {
+  --tag-fg: #5d4895;
+  --tag-bg: #efebf8;
+}
+.tag-review {
+  --tag-fg: #9c384a;
+  --tag-bg: #fbe9ec;
+}
+.post-preview > .post-meta .tag-pill,
+.sidebar-container .tags a.tag-pill {
+  color: var(--tag-fg) !important;
+  background: var(--tag-bg);
+  border-color: transparent;
+  text-decoration: none;
+}
+.post-preview > .post-meta .tag-pill {
+  display: inline-block;
+  padding: 0 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 20px;
+}
+.post-preview > .post-meta .tag-pill:hover,
+.post-preview > .post-meta .tag-pill:focus,
+.sidebar-container .tags a.tag-pill:hover,
+.sidebar-container .tags a.tag-pill:focus {
+  color: #fff !important;
+  background: var(--tag-fg);
+  border-color: transparent;
+}
+
+/* 侧栏头像：裁成小方图，不抢文章标题 */
+.sidebar-container .short-about img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  object-position: 50% 62%;
+  border-radius: 8px;
+}
+
+/* 首页、About 与文章页同宽 */
+@media screen and (min-width: 1440px) {
+  .container:has(> .row > .postlist-container) {
+    width: 1260px;
+  }
+  .post-content-preview {
+    font-size: 16px;
+  }
+  .postlist-container .post-container {
+    font-size: 17px;
+  }
+}
+@media screen and (min-width: 1900px) {
+  .container:has(> .row > .postlist-container) {
+    width: 1380px;
+  }
+}

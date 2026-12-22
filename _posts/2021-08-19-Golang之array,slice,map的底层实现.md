@@ -2,6 +2,7 @@
 layout:     post
 title:      "Golang之array,slice,map的底层实现"
 subtitle:   "Slice, Map"
+description: "数组和切片的声明方式与底层实现，以及切片如何自动扩容。"
 date:       2021-10-06 11:38:00
 author:     "Keal"
 header-img: "img/post-bg-go-4.jpg"

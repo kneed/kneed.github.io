@@ -1,0 +1,12 @@
+{%- comment -%}
+    标签 → 颜色分组的 class。新标签不在列表里时显示为灰色，想上色就加到对应分组。
+    @param tag - 标签名
+{%- endcomment -%}
+{%- case include.tag -%}
+  {%- when 'tech', 'AI', 'go', 'python', 'security' -%}tag-pill tag-tech
+  {%- when '生活', '爱好' -%}tag-pill tag-life
+  {%- when '阅读' -%}tag-pill tag-read
+  {%- when '漫谈' -%}tag-pill tag-talk
+  {%- when '年终总结', '年中总结' -%}tag-pill tag-review
+  {%- else -%}tag-pill
+{%- endcase -%}
