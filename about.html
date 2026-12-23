@@ -1,24 +1,28 @@
 ---
-layout: page
+layout: notebook
 title: "About"
 description: "Stay hungry, Stay foolish"
-header-img: "img/about-bg.jpg"
-multilingual: true
+article: true
 ---
-
-{% include multilingual-sel.html %}
-
-<!-- Chinese Version -->
-<div class="zh post-container">
-    {% capture about_zh %}{% include about/zh.md %}{% endcapture %}
-    {{ about_zh | markdownify }}
+<div class="w ab">
+<aside><img src="{{ site.baseurl }}{{ site.sidebar-avatar }}" alt="谢科的证件照，戴眼镜，穿西装打领带" width="872" height="1050"><p>{{ site.sidebar-about-description }}</p></aside>
+<div><h1>关于我</h1>
+<div class="lang"><button aria-pressed="true" data-to="zh">中文</button><button aria-pressed="false" data-to="en">English</button></div>
+<div class="txt" data-lang="zh">
+{% capture about_zh %}{% include about/zh.md %}{% endcapture %}{{ about_zh | markdownify }}
 </div>
-
-<!-- English Version -->
-<div class="en post-container">
-    {% capture about_en %}{% include about/en.md %}{% endcapture %}
-    {{ about_en | markdownify }}
-</div>
-
-
-                {% include comments.html %}
+<div class="txt" data-lang="en" lang="en" hidden>
+{% capture about_en %}{% include about/en.md %}{% endcapture %}{{ about_en | markdownify }}
+</div></div></div>
+<div class="w">{% include comments.html %}</div>
+<script>
+{
+  const all = s => document.querySelectorAll(s);
+  const go = l => {
+    all('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.to === l));
+    all('[data-lang]').forEach(d => d.hidden = d.dataset.lang !== l);
+  };
+  all('.lang button').forEach(b => b.onclick = () => { go(b.dataset.to); history.replaceState(null, '', '#' + b.dataset.to); });
+  if (location.hash === '#en') go('en');
+}
+</script>

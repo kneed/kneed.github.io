@@ -6,6 +6,7 @@
 <a class="me" href="{{ site.baseurl }}/">谢科</a>
 {% include nav-links.html %}
 <a href="{{ site.baseurl }}/archive/#search" aria-label="搜索">{% include icon.html name="search" %}</a>
+<button id="theme" aria-label="切换深浅色"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
 </header>
 <main>
 {{ content }}
@@ -17,6 +18,14 @@
 <a href="{{ site.baseurl }}/feed.xml">RSS</a>
 {% if site.friends %}<b>友链</b>{% for f in site.friends %}<a href="{{ f.href }}">{{ f.title }}</a>{% endfor %}{% endif %}
 </div></footer>
+<script>
+document.getElementById('theme').onclick = () => {
+  const d = document.documentElement.dataset, f = document.querySelector('iframe.giscus-frame');
+  d.theme = d.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.theme = d.theme } catch {}
+  if (f) f.contentWindow.postMessage({ giscus: { setConfig: { theme: d.theme } } }, 'https://giscus.app');
+};
+</script>
 {% if page.script %}<script src="{{ site.baseurl }}/js/{{ page.script }}"></script>{% endif %}
 {% if site.service-worker %}<script src="{{ site.baseurl }}/js/sw-registration.js"></script>{% endif %}
 </body>

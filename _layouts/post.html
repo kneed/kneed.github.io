@@ -1,143 +1,60 @@
 ---
-layout: default
+layout: notebook
 ---
-
-<!-- Image to hack wechat -->
-<!-- <img src="/img/icon_wechat.png" width="0" height="0"> -->
-<!-- <img src="{{ site.baseurl }}/{% if page.header-img %}{{ page.header-img }}{% else %}{{ site.header-img }}{% endif %}" width="0" height="0"> -->
-
-<!-- Post Header -->
-{% include intro-header.html type='post' %}
-
-<!-- Post Content -->
-<article>
-    <div class="container">
-        <div class="row">
-
-    <!-- Post Container -->
-            {% assign post_kind = page.kind | default: '' %}
-            {% if post_kind == '' %}
-              {% if page.tags contains 'tech' or page.tags contains 'python' or page.tags contains 'go' %}
-                {% assign post_kind = 'tech' %}
-              {% else %}
-                {% assign post_kind = 'essay' %}
-              {% endif %}
-            {% endif %}
-            <div class="
-                col-lg-8 col-lg-offset-2
-                col-md-10 col-md-offset-1
-                post-container
-                post-kind-{{ post_kind }}">
-
-                <!-- Multi-Lingual -->
-                {% if page.multilingual %}
-                    {% include multilingual-sel.html %}
-                {% endif %}
-
-				{{ content | replace: '<img ', '<img loading="lazy" ' }}
-
-                <hr style="visibility: hidden;">
-                <ul class="pager">
-                    {% if page.previous.url %}
-                    <li class="previous">
-                        <a href="{{ page.previous.url | prepend: site.baseurl | replace: '//', '/' }}" data-toggle="tooltip" data-placement="top" title="{{page.previous.title}}">
-                        Previous<br>
-                        <span>{{page.previous.title}}</span>
-                        </a>
-                    </li>
-                    {% endif %}
-                    {% if page.next.url %}
-                    <li class="next">
-                        <a href="{{ page.next.url | prepend: site.baseurl | replace: '//', '/' }}" data-toggle="tooltip" data-placement="top" title="{{page.next.title}}">
-                        Next<br>
-                        <span>{{page.next.title}}</span>
-                        </a>
-                    </li>
-                    {% endif %}
-                </ul>
-                <hr style="visibility: hidden;">
-
-                {% include comments.html %}
-            </div>  
-
-    <!-- Side Catalog Container -->
-        {% unless page.no-catalog %}
-            <div class="
-                col-lg-2 col-lg-offset-0
-                visible-lg-block
-                sidebar-container
-                catalog-container">
-                <div class="side-catalog">
-                    <hr class="hidden-sm hidden-xs">
-                    <h5>
-                        <a class="catalog-toggle" href="#">CATALOG</a>
-                    </h5>
-                    <ul class="catalog-body"></ul>
-                </div>
-            </div>
-        {% endunless %}
-
-    <!-- Sidebar Container -->
-            <div class="
-                col-lg-8 col-lg-offset-2
-                col-md-10 col-md-offset-1
-                sidebar-container">
-
-                <!-- Featured Tags -->
-                {% include featured-tags.html bottom=true %}
-
-                <!-- Friends Blog -->
-                {% include friends.html %}
-            </div>
-        </div>
-    </div>
-</article>
-
-<!-- add support for mathjax by voleking-->
-{% if page.mathjax %}
-  {% include mathjax_support.html %}
-{% endif %}
-
-
-{% if site.anchorjs %}
-<!-- async load function -->
-<script>
-    function async(u, c) {
-      var d = document, t = 'script',
-          o = d.createElement(t),
-          s = d.getElementsByTagName(t)[0];
-      o.src = u;
-      if (c) { o.addEventListener('load', function (e) { c(null, e); }, false); }
-      s.parentNode.insertBefore(o, s);
-    }
-</script>
-<!-- anchor-js, Doc:http://bryanbraun.github.io/anchorjs/ -->
-<script>
-    async("{{ '/js/anchor.min.js' | prepend: site.baseurl }}",function(){
-        anchors.options = {
-          visible: 'hover',
-          placement: 'right',
-          // icon: '#'
-        };
-        anchors.add().remove('.intro-header h1').remove('.subheading').remove('.sidebar-container h5');
-    })
-</script>
-<style>
-    /* place left on bigger screen */
-    @media all and (min-width: 800px) {
-        .anchorjs-link{
-            position: absolute;
-            left: -0.75em;
-            font-size: 1.1em;
-            margin-top : -0.1em;
-        }
-    }
-</style>
-{% endif %}
-
-<!-- click to zoom images in post -->
-<script src="{{ '/js/img-zoom.js' | prepend: site.baseurl }}" defer></script>
-
+{%- comment -%}
+  文章页。三种版式按标签自动选（见 _includes/post-kind.html）：
+    tech     左侧目录，表格和代码可以加宽
+    reading  左侧书封和书架短评（短评取自 _data/books.yml）
+    life     插画横幅，正文居中；front matter 写了 photo 的，改成大图开场，正文照片自动排成两张一行
+{%- endcomment -%}
+{%- capture kind -%}{% include post-kind.html post=page %}{%- endcapture -%}
+{%- capture art -%}{% include post-art.html post=page %}{%- endcapture -%}
+{%- capture meta -%}<div class="meta">{% include post-meta.html post=page content=content %}{% for t in page.tags %} <a href="{{ site.baseurl }}/archive/?tag={{ t | url_encode }}">{{ t }}</a>{% endfor %}</div>{%- endcapture -%}
+{%- assign h2 = content | split: '<h2' | size -%}{%- assign h3 = content | split: '<h3' | size -%}{%- assign h4 = content | split: '<h4' | size -%}
+{%- assign heads = h2 | plus: h3 | plus: h4 | minus: 3 -%}
+{%- capture toc -%}{%- if heads > 2 -%}<details class="toc" open><summary>目录</summary><nav aria-label="目录"></nav></details>{%- endif -%}{%- endcapture -%}
+{%- assign body = content | replace: '<img ', '<img loading="lazy" ' | replace: '</table></code>', '¦rouge¦' | replace: '<table>', '<div class="tbl"><table>' | replace: '</table>', '</table></div>' | replace: '¦rouge¦', '</table></code>' -%}
+{%- if kind == 'tech' -%}
+<article class="art">
+<header class="w th"><div><h1>{{ page.title }}</h1>{{ meta }}</div><img src="{{ art }}" alt="" width="640" height="400"></header>
+<div class="w tg txt" data-body><aside>{{ toc }}</aside>
+{{ body }}
+</div></article>
+{%- elsif kind == 'reading' -%}
+{%- assign book = site.data.books | where: 'post', page.title | first -%}
+{%- assign pick = site.data.home.reading | where: 'post', page.title | first -%}
+<article class="art w rd"><aside><div>
+<div class="cover" style="--c:{{ pick.color | default: '#3f3560' }}"><b>{{ page.title }}</b><small>{% if page.subtitle contains 'by ' %}{{ page.subtitle | remove_first: 'by ' }}{% endif %}</small><img src="{{ art }}" alt="" width="640" height="400"></div>
+<div class="side">{% if book.note %}<dl><dt>那年总结里的短评</dt><dd>{{ book.note }}</dd></dl>{% endif %}{{ toc }}</div>
+</div></aside>
+<div><h1>{{ page.title }}</h1>{{ meta }}
+<div class="txt serif" data-body>
+{{ body }}
+</div></div></article>
+{%- elsif page.photo -%}
+<article class="art">
+<header class="w lh"><img src="{{ art }}" alt=""><div><h1>{{ page.title }}</h1>{{ meta }}</div></header>
+<div class="w lp txt" data-body data-photos>
+{{ body }}
+</div></article>
+{%- else -%}
+<article class="art">
+<header class="w le"><img src="{{ art }}" alt="" width="640" height="400"><h1>{{ page.title }}</h1>{{ meta }}</header>
+<div class="w lt"><aside>{{ toc }}</aside><div class="txt serif" data-body>
+{{ body }}
+</div></div></article>
+{%- endif %}
+<div class="w after">
+{% include post-related.html post=page kind=kind %}
+<nav class="pn" aria-label="上一篇和下一篇">
+{%- if page.previous.url %}<a href="{{ site.baseurl }}{{ page.previous.url }}"><small>上一篇</small>{{ page.previous.title }}</a>{% endif -%}
+{%- if page.next.url %}<a class="nx" href="{{ site.baseurl }}{{ page.next.url }}"><small>下一篇</small>{{ page.next.title }}</a>{% endif -%}
+</nav>
+{% include comments.html %}
+</div>
+{% if page.mathjax %}{% include mathjax_support.html %}{% endif %}
+<script src="{{ site.baseurl }}/js/article.js"></script>
+<script src="{{ site.baseurl }}/js/img-zoom.js" defer></script>
 {% if page.mermaid %}
 <script type="module">
   import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";

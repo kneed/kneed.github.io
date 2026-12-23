@@ -1,0 +1,24 @@
+{%- comment -%}
+    文末三篇相关文章：先取同类里有共同标签的（tech、生活、阅读这种大类标签不算），不够再用同类的较新文章补齐。
+    @param post, kind
+{%- endcomment -%}
+{%- assign _picked = '' | split: '' -%}
+{%- assign _wide = 'tech,生活,阅读' | split: ',' -%}
+{%- for _round in (1..2) -%}
+  {%- for p in site.posts -%}
+    {%- if _picked.size == 3 -%}{%- break -%}{%- endif -%}
+    {%- if p.url == include.post.url or _picked contains p -%}{%- continue -%}{%- endif -%}
+    {%- capture _k -%}{% include post-kind.html post=p %}{%- endcapture -%}
+    {%- if _k != include.kind -%}{%- continue -%}{%- endif -%}
+    {%- assign _ok = false -%}
+    {%- if _round == 2 -%}{%- assign _ok = true -%}{%- else -%}
+      {%- for t in p.tags -%}{%- unless _wide contains t -%}{%- if include.post.tags contains t -%}{%- assign _ok = true -%}{%- endif -%}{%- endunless -%}{%- endfor -%}
+    {%- endif -%}
+    {%- if _ok -%}{%- assign _picked = _picked | push: p -%}{%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+<section class="next"><h2>{% if include.kind == 'tech' %}接着看{% elsif include.kind == 'reading' %}其他读书笔记{% else %}其他生活记录{% endif %}</h2><ul class="x">
+{%- for p in _picked %}
+<li><a href="{{ site.baseurl }}{{ p.url }}"><img src="{% include post-art.html post=p %}" alt="" width="640" height="400" loading="lazy">{{ p.title }}</a></li>
+{%- endfor %}
+</ul></section>

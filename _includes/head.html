@@ -52,8 +52,10 @@
     <!-- Canonical URL -->
     <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
 
-    {% if page.layout == 'notebook' %}
+    {% if page.layout == 'notebook' or page.layout == 'post' %}
+    <script>{let t;try{t=localStorage.theme}catch{}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}</script>
     <link rel="stylesheet" href="{{ "/css/notebook.css" | prepend: site.baseurl }}">
+    {% if page.layout == 'post' or page.article %}<link rel="stylesheet" href="{{ "/css/article.css" | prepend: site.baseurl }}">{% endif %}
     {% else %}
     <!-- Bootstrap Core CSS -->
     <link rel="stylesheet" href="{{ "/css/bootstrap.min.css" | prepend: site.baseurl }}">

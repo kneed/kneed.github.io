@@ -1,22 +1,23 @@
 {% if site.giscus.repo_id and site.giscus.category_id %}
-<!-- giscus 评论框 start -->
-<div class="comment">
-    <script src="https://giscus.app/client.js"
-        data-repo="{{ site.giscus.repo }}"
-        data-repo-id="{{ site.giscus.repo_id }}"
-        data-category="{{ site.giscus.category }}"
-        data-category-id="{{ site.giscus.category_id }}"
-        data-mapping="pathname"
-        data-strict="0"
-        data-reactions-enabled="1"
-        data-emit-metadata="0"
-        data-input-position="top"
-        data-theme="light"
-        data-lang="zh-CN"
-        data-loading="lazy"
-        crossorigin="anonymous"
-        async>
-    </script>
-</div>
-<!-- giscus 评论框 end -->
+<!-- giscus 评论框，深浅色跟随页面 -->
+<div class="comment"></div>
+<script>
+{
+  const s = document.createElement('script');
+  s.src = 'https://giscus.app/client.js'; s.async = true; s.crossOrigin = 'anonymous';
+  Object.assign(s.dataset, {
+    repo: '{{ site.giscus.repo }}', repoId: '{{ site.giscus.repo_id }}',
+    category: '{{ site.giscus.category }}', categoryId: '{{ site.giscus.category_id }}',
+    mapping: 'pathname', strict: '0', reactionsEnabled: '1', emitMetadata: '0', inputPosition: 'top',
+    theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light', lang: 'zh-CN', loading: 'lazy'
+  });
+  document.querySelector('.comment').append(s);
+  // 评论框是滚到附近才加载的，加载好之后按当时的深浅色再对一次
+  addEventListener('message', function sync(e) {
+    if (e.origin !== 'https://giscus.app') return;
+    removeEventListener('message', sync);
+    e.source.postMessage({ giscus: { setConfig: { theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light' } } }, e.origin);
+  });
+}
+</script>
 {% endif %}

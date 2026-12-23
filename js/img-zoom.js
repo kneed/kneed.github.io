@@ -1,11 +1,11 @@
 /* ===========================================================
  * img-zoom.js
  * ===========================================================
- * click an image in post, or the sidebar photo, to view it fullscreen.
+ * click an image in post to view it fullscreen.
  * ========================================================== */
 
 (function () {
-  var imgs = document.querySelectorAll('.post-container img, .short-about img');
+  var imgs = document.querySelectorAll('[data-body] img');
   var overlay = null;
 
   function close() {
